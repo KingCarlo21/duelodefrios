@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duelo de Fríos ❄️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #04040f;
+      --card: #0c0e2e;
+      --card2: #10144a;
+      --cyan: #00d4ff;
+      --purple: #8b5cf6;
+      --pink: #ff2d78;
+      --gold: #ffd700;
+      --silver: #c0c0c0;
+      --bronze: #cd7f32;
+      --ice: #a8d8ff;
+      --kiss: #ff4da6;
+      --warm1: #ff8800;
+      --warm2: #ff4400;
+      --text: #d0e0ff;
+      --text2: #6070a0;
+      --border: rgba(0,212,255,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+    #bg-canvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+    .page-wrap { position: relative; z-index: 1; }
+
+    /* ── HEADER ── */
+    header { text-align:center; padding: 3rem 1rem 2rem; background: linear-gradient(180deg,rgba(0,60,120,0.4) 0%,transparent 100%); }
+
+    .title-eyebrow { font-family:'Orbitron',monospace; font-size:.65rem; letter-spacing:6px; color:var(--cyan); margin-bottom:.5rem; opacity:.8; }
+
+    h1.title {
+      font-family:'Orbitron',monospace;
+      font-size: clamp(2.4rem,8vw,5rem);
+      font-weight:900;
+      background: linear-gradient(135deg,#00d4ff 0%,#8b5cf6 50%,#ff2d78 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      filter: drop-shadow(0 0 30px rgba(0,212,255,0.4));
+      line-height:1.1; margin-bottom:.5rem;
+    }
+
+    .subtitle { font-size:1.1rem; color:var(--text2); letter-spacing:2px; margin-bottom:.5rem; }
+    .header-divider { width:200px; height:2px; background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent); margin:1.2rem auto 0; }
+
+    .live-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(255,45,120,.15); border:1px solid rgba(255,45,120,.4);
+      border-radius:20px; padding:4px 12px;
+      font-size:.7rem; letter-spacing:3px; color:var(--pink); margin-top:1rem;
+    }
+    .live-dot { width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse-dot 1.2s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)} }
+
+    /* ── FRIOLLIN ── */
+    .friollin-section { max-width:900px; margin:2rem auto; padding:0 1rem; }
+
+    .friollin-card {
+      background: linear-gradient(135deg,#030018 0%,#0d0035 45%,#000c28 100%);
+      border:2px solid var(--gold); border-radius:24px; padding:2rem 2rem 1.8rem;
+      text-align:center; position:relative; overflow:hidden; cursor:pointer;
+      box-shadow:0 0 60px rgba(255,215,0,.2),0 0 120px rgba(0,80,255,.12),inset 0 0 80px rgba(255,215,0,.04);
+      transition:box-shadow .3s;
+    }
+    .friollin-card:hover { box-shadow:0 0 80px rgba(255,215,0,.38),0 0 160px rgba(80,0,255,.18),inset 0 0 120px rgba(255,215,0,.07); }
+    .friollin-card::before {
+      content:''; position:absolute; inset:-2px; border-radius:24px;
+      background:linear-gradient(45deg,var(--gold),#ff8c00,var(--purple),var(--cyan),var(--gold));
+      background-size:300%; z-index:-1;
+      animation:friollin-border 5s linear infinite;
+    }
+    @keyframes friollin-border { 0%,100%{background-position:0% 50%}50%{background-position:100% 50%} }
+
+    .fc { position:absolute; font-size:1.4rem; opacity:.35; animation:fc-float 4s ease-in-out infinite; }
+    .fc.tl{top:14px;left:18px;animation-delay:0s} .fc.tr{top:14px;right:18px;animation-delay:1s}
+    .fc.bl{bottom:14px;left:18px;animation-delay:2s} .fc.br{bottom:14px;right:18px;animation-delay:3s}
+    @keyframes fc-float { 0%,100%{transform:scale(1) rotate(0deg);opacity:.35}50%{transform:scale(1.3) rotate(20deg);opacity:.7} }
+
+    .friollin-label { font-family:'Orbitron',monospace; font-size:.6rem; letter-spacing:5px; color:var(--gold); opacity:.75; margin-bottom:.8rem; }
+
+    .friollin-avatar-wrap { width:130px;height:130px;border-radius:50%;margin:0 auto 1rem;position:relative; }
+    .friollin-avatar {
+      width:130px;height:130px;border-radius:50%;
+      border:3px solid var(--gold); background:linear-gradient(135deg,#1a1a50,#0a0a30);
+      display:flex;align-items:center;justify-content:center;font-size:3.5rem;overflow:hidden;
+      box-shadow:0 0 40px rgba(255,215,0,.6),0 0 80px rgba(100,0,255,.3),0 0 130px rgba(0,100,255,.2);
+      animation:friollin-float 3s ease-in-out infinite;
+    }
+    .friollin-avatar img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+    .friollin-photo-overlay {
+      position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.55);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:opacity .2s;font-size:.7rem;color:white;cursor:pointer;z-index:2;
+    }
+    .friollin-avatar-wrap:hover .friollin-photo-overlay { opacity:1; }
+    @keyframes friollin-float { 0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.02)} }
+
+    .friollin-crown { position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:1.8rem;filter:drop-shadow(0 0 8px rgba(255,215,0,.9));animation:crown-rock 2.5s ease-in-out infinite;z-index:3; }
+    @keyframes crown-rock { 0%,100%{transform:translateX(-50%) rotate(-10deg) scale(1)}50%{transform:translateX(-50%) rotate(10deg) scale(1.2)} }
+
+    .friollin-name { font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,.9),0 0 60px rgba(255,215,0,.4);margin-bottom:.2rem;letter-spacing:4px; }
+    .friollin-title-text { font-size:.9rem;color:#b090ff;letter-spacing:4px;margin-bottom:.4rem; }
+    .friollin-desc { font-size:.85rem;color:rgba(168,216,255,.7);font-style:italic;margin-bottom:.8rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.5; }
+
+    .friollin-temp {
+      font-family:'Orbitron',monospace;
+      font-size:1.6rem;font-weight:900;
+      color:var(--cyan);
+      text-shadow:0 0 20px rgba(0,212,255,.9),0 0 40px rgba(0,212,255,.5);
+      margin:.5rem 0;
+      animation:temp-pulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes temp-pulse { from{text-shadow:0 0 20px rgba(0,212,255,.9),0 0 40px rgba(0,212,255,.5)}to{text-shadow:0 0 30px rgba(0,212,255,1),0 0 70px rgba(0,212,255,.7),0 0 100px rgba(139,92,246,.4)} }
+
+    .friollin-stats { display:flex;justify-content:center;gap:2rem;margin:.8rem 0; }
+    .friollin-stat-value { font-family:'Orbitron',monospace;font-size:1.3rem;color:var(--cyan);text-shadow:0 0 15px rgba(0,212,255,.8);display:block; }
+    .friollin-stat-label { font-size:.6rem;letter-spacing:2px;color:var(--text2);text-transform:uppercase; }
+
+    .friollin-badges { display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:.75rem; }
+    .friollin-badge { display:inline-block;background:linear-gradient(90deg,#ffd700,#ff8c00,#ffd700);background-size:200%;animation:badge-shine 2.5s linear infinite;color:#000;font-family:'Orbitron',monospace;font-size:.6rem;font-weight:700;letter-spacing:3px;padding:4px 14px;border-radius:20px; }
+    .friollin-badge.b2 { background:linear-gradient(90deg,#00d4ff,#8b5cf6,#00d4ff);background-size:200%;color:#fff; }
+    @keyframes badge-shine { 0%{background-position:0%}100%{background-position:200%} }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family:'Orbitron',monospace;font-size:.85rem;letter-spacing:4px;color:var(--cyan);
+      text-align:center;margin-bottom:1.5rem;
+      display:flex;align-items:center;justify-content:center;gap:1rem;
+    }
+    .section-title::before,.section-title::after { content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--cyan)); }
+    .section-title::after { background:linear-gradient(90deg,var(--cyan),transparent); }
+
+    /* ── PODIO ── */
+    .podium-section { max-width:900px;margin:3rem auto 0;padding:0 1rem; }
+    .podium { display:flex;align-items:flex-end;justify-content:center;gap:1rem;margin-bottom:.5rem; }
+    .podium-slot { display:flex;flex-direction:column;align-items:center;flex:1;max-width:220px; }
+    .podium-slot.first{order:2}.podium-slot.second{order:1}.podium-slot.third{order:3}
+
+    .podium-avatar-wrap { position:relative;margin-bottom:.5rem; }
+    .podium-avatar { border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-weight:700;overflow:hidden;border:3px solid;width:70px;height:70px; }
+    .podium-avatar img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+
+    .podium-slot.first .podium-avatar  { width:88px;height:88px;border-color:var(--gold);box-shadow:0 0 30px rgba(255,215,0,.55); }
+    .podium-slot.second .podium-avatar { border-color:var(--silver);box-shadow:0 0 15px rgba(192,192,192,.4); }
+    .podium-slot.third .podium-avatar  { border-color:var(--bronze);box-shadow:0 0 15px rgba(205,127,50,.4); }
+
+    .podium-rank-badge { position:absolute;bottom:-6px;right:-6px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.7rem;font-weight:700;border:2px solid var(--bg); }
+    .podium-slot.first .podium-rank-badge  { background:var(--gold);color:#000; }
+    .podium-slot.second .podium-rank-badge { background:var(--silver);color:#000; }
+    .podium-slot.third .podium-rank-badge  { background:var(--bronze);color:#fff; }
+
+    .podium-name { font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;margin-bottom:.2rem;text-align:center; }
+    .podium-slot.first .podium-name  { color:var(--gold); }
+    .podium-slot.second .podium-name { color:var(--silver); }
+    .podium-slot.third .podium-name  { color:var(--bronze); }
+
+    .podium-temp { font-size:.85rem;font-weight:700;margin-bottom:.5rem; }
+    .podium-slot.first .podium-temp  { font-size:1rem;color:#00ff88; }
+    .podium-slot.second .podium-temp { color:var(--ice); }
+    .podium-slot.third .podium-temp  { color:var(--cyan); }
+
+    .podium-block { width:100%;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;padding:1rem .5rem; }
+    .podium-slot.first .podium-block  { height:120px;background:linear-gradient(180deg,rgba(0,255,136,.2) 0%,rgba(0,255,136,.04) 100%);border:1px solid rgba(0,255,136,.4);color:#00ff88;box-shadow:0 0 25px rgba(0,255,136,.2); }
+    .podium-slot.second .podium-block { height:80px;background:linear-gradient(180deg,rgba(168,216,255,.15) 0%,rgba(168,216,255,.03) 100%);border:1px solid rgba(168,216,255,.3);color:var(--ice); }
+    .podium-slot.third .podium-block  { height:60px;background:linear-gradient(180deg,rgba(0,212,255,.15) 0%,rgba(0,212,255,.03) 100%);border:1px solid rgba(0,212,255,.3);color:var(--cyan); }
+
+    .podium-label { font-family:'Orbitron',monospace;font-size:.6rem;letter-spacing:2px;text-align:center;margin-top:.3rem;color:var(--text2); }
+    .podium-slot.first .podium-label  { color:#00ff88; }
+
+    /* ── PLAYER CARDS ── */
+    .cards-section { max-width:1100px;margin:3rem auto 0;padding:0 1rem; }
+    .cards-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem; }
+
+    .player-card {
+      background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.5rem;
+      position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;
+    }
+    .player-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0; }
+    .player-card.rank-1::before { background:linear-gradient(90deg,#00ff88,var(--cyan)); }
+    .player-card.rank-2::before { background:linear-gradient(90deg,var(--ice),var(--purple)); }
+    .player-card.rank-3::before { background:linear-gradient(90deg,var(--cyan),var(--gold)); }
+    .player-card:hover { transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,212,255,.15);border-color:rgba(0,212,255,.35); }
+
+    .card-rank-badge { position:absolute;top:1rem;right:1rem;font-family:'Orbitron',monospace;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:12px;letter-spacing:2px; }
+    .player-card.rank-1 .card-rank-badge { background:rgba(0,255,136,.12);color:#00ff88;border:1px solid rgba(0,255,136,.4); }
+    .player-card.rank-2 .card-rank-badge { background:rgba(168,216,255,.1);color:var(--ice);border:1px solid rgba(168,216,255,.3); }
+    .player-card.rank-3 .card-rank-badge { background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.3); }
+
+    .card-header { display:flex;align-items:center;gap:1rem;margin-bottom:.6rem; }
+
+    .card-avatar { width:72px;height:72px;border-radius:50%;border:3px solid var(--border);background:var(--card2);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-weight:700;overflow:hidden;flex-shrink:0;cursor:pointer;position:relative;transition:border-color .2s; }
+    .card-avatar:hover { border-color:var(--cyan); }
+    .card-avatar img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+    .card-photo-overlay { position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-size:.6rem;color:white;text-align:center;padding:4px; }
+    .card-avatar:hover .card-photo-overlay { opacity:1; }
+
+    .card-info { flex:1;min-width:0; }
+    .card-name { font-family:'Orbitron',monospace;font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:.2rem; }
+    .card-tier { display:inline-flex;align-items:center;gap:5px;font-size:.75rem;letter-spacing:2px;padding:2px 10px;border-radius:12px;border:1px solid;font-weight:600;margin-bottom:.3rem; }
+
+    /* Tier styles — ordered from coldest to warmest */
+    .tier-congelado   { color:var(--cyan);border-color:rgba(0,212,255,.5);background:rgba(0,212,255,.08); }
+    .tier-descongelando{ color:var(--ice);border-color:rgba(168,216,255,.4);background:rgba(168,216,255,.07); }
+    .tier-tibio       { color:#aaddff;border-color:rgba(170,221,255,.4);background:rgba(170,221,255,.06); }
+    .tier-caliente    { color:#ffaa44;border-color:rgba(255,170,68,.4);background:rgba(255,170,68,.08); }
+    .tier-en-llamas   { color:#ff6622;border-color:rgba(255,102,34,.5);background:rgba(255,102,34,.09); }
+    .tier-termal      { color:#ff2200;border-color:rgba(255,34,0,.5);background:rgba(255,34,0,.1); }
+
+    .card-desc { font-size:.8rem;color:var(--text2);font-style:italic;line-height:1.3; }
+
+    .card-stats { display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:1rem 0 1.2rem; }
+
+    .stat-box { background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:.55rem .3rem;text-align:center; }
+    .stat-value { font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;color:var(--cyan);text-shadow:0 0 10px rgba(0,212,255,.5);line-height:1;margin-bottom:.2rem; }
+    .stat-label { font-size:.5rem;letter-spacing:1px;color:var(--text2);text-transform:uppercase; }
+
+    .stat-box.besos .stat-value { color:var(--kiss);text-shadow:0 0 10px rgba(255,77,166,.5); }
+    .stat-box.insta .stat-value { color:#a78bfa;text-shadow:0 0 10px rgba(167,139,250,.5); }
+    .stat-box.total .stat-value { color:var(--warm1);text-shadow:0 0 12px rgba(255,136,0,.5);font-size:1.25rem; }
+
+    /* Temperatura bar — red/orange (more pts = warmer = bad) */
+    .temp-label { display:flex;justify-content:space-between;align-items:center;font-size:.65rem;letter-spacing:2px;color:var(--text2);margin-bottom:.4rem; }
+    .temp-label span:last-child { color:var(--warm1); }
+
+    .temp-track { background:rgba(255,255,255,.06);border-radius:10px;height:8px;overflow:hidden; }
+    .temp-fill { height:100%;border-radius:10px;background:linear-gradient(90deg,var(--cyan),#00ff88,#ffaa00,#ff4400);transition:width .8s cubic-bezier(.25,.46,.45,.94);position:relative; }
+    .temp-fill::after { content:'';position:absolute;top:0;right:0;width:20px;height:100%;background:rgba(255,255,255,.3);filter:blur(4px);animation:pg 1.5s ease-in-out infinite alternate; }
+    @keyframes pg { from{opacity:.5}to{opacity:1} }
+
+    /* ── ACTION PANEL ── */
+    .action-section { max-width:1100px;margin:3rem auto 0;padding:0 1rem; }
+    .action-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem; }
+    @media(max-width:800px){.action-grid{grid-template-columns:1fr}}
+
+    .action-panel { background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.5rem; }
+    .panel-title { font-family:'Orbitron',monospace;font-size:.8rem;letter-spacing:3px;margin-bottom:1rem;display:flex;align-items:center;gap:8px; }
+    .panel-title.cyan   { color:var(--cyan); }
+    .panel-title.kiss   { color:var(--kiss); }
+    .panel-title.insta  { color:#a78bfa; }
+
+    .panel-desc { font-size:.78rem;color:var(--text2);margin-bottom:1rem;line-height:1.4; }
+
+    .form-group { margin-bottom:1rem; }
+    label { display:block;font-size:.7rem;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-bottom:.4rem; }
+
+    select { width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.6rem .8rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none; }
+    select:focus { border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.1); }
+    select option { background:#0d1033; }
+
+    .beauty-scale { display:flex;gap:5px;flex-wrap:wrap; }
+    .beauty-btn { flex:1;min-width:26px;padding:7px 4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--text2);font-family:'Orbitron',monospace;font-size:.65rem;cursor:pointer;text-align:center;transition:all .15s; }
+    .beauty-btn.kiss-mode:hover { border-color:var(--kiss);color:var(--kiss); }
+    .beauty-btn.kiss-mode.selected { background:rgba(255,77,166,.2);border-color:var(--kiss);color:var(--kiss);box-shadow:0 0 10px rgba(255,77,166,.3); }
+
+    .beauty-preview { font-size:.8rem;color:var(--kiss);margin-top:.5rem;min-height:1.2rem;font-weight:600; }
+    .pts-preview { text-align:center;font-family:'Orbitron',monospace;font-size:1.1rem;color:var(--kiss);margin-bottom:1rem;min-height:1.5rem;text-shadow:0 0 10px rgba(255,77,166,.5); }
+
+    .btn { width:100%;padding:.8rem 1rem;border:none;border-radius:12px;font-family:'Orbitron',monospace;font-size:.75rem;letter-spacing:2px;font-weight:700;cursor:pointer;transition:all .2s;position:relative;overflow:hidden; }
+    .btn-approach { background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,212,255,.05));border:1px solid var(--cyan);color:var(--cyan); }
+    .btn-approach:hover { background:linear-gradient(135deg,rgba(0,212,255,.35),rgba(0,212,255,.1));box-shadow:0 0 20px rgba(0,212,255,.3);transform:translateY(-1px); }
+    .btn-kiss { background:linear-gradient(135deg,rgba(255,77,166,.2),rgba(255,77,166,.05));border:1px solid var(--kiss);color:var(--kiss); }
+    .btn-kiss:hover { background:linear-gradient(135deg,rgba(255,77,166,.35),rgba(255,77,166,.1));box-shadow:0 0 20px rgba(255,77,166,.3);transform:translateY(-1px); }
+    .btn-insta { background:linear-gradient(135deg,rgba(167,139,250,.2),rgba(167,139,250,.05));border:1px solid #a78bfa;color:#a78bfa; }
+    .btn-insta:hover { background:linear-gradient(135deg,rgba(167,139,250,.35),rgba(167,139,250,.1));box-shadow:0 0 20px rgba(167,139,250,.3);transform:translateY(-1px); }
+
+    /* ── HISTORY ── */
+    .history-section { max-width:900px;margin:3rem auto 0;padding:0 1rem; }
+    .history-list { background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;max-height:420px;overflow-y:auto; }
+    .history-list::-webkit-scrollbar { width:4px; }
+    .history-list::-webkit-scrollbar-thumb { background:rgba(0,212,255,.3);border-radius:2px; }
+    .history-empty { padding:3rem;text-align:center;color:var(--text2);font-size:.85rem;letter-spacing:2px; }
+
+    .history-item { display:flex;align-items:center;gap:1rem;padding:.9rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.04);animation:slide-in .3s ease; }
+    @keyframes slide-in { from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)} }
+    .history-item:last-child { border-bottom:none; }
+
+    .history-icon { width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0; }
+    .history-icon.approach { background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3); }
+    .history-icon.besos    { background:rgba(255,77,166,.1);border:1px solid rgba(255,77,166,.3); }
+    .history-icon.insta    { background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3); }
+    .history-icon.rank     { background:rgba(255,136,0,.1);border:1px solid rgba(255,136,0,.3); }
+
+    .history-text { flex:1; }
+    .history-main { font-size:.9rem;color:var(--text);font-weight:600; }
+    .history-main .player-name { color:var(--cyan); }
+    .history-time { font-size:.65rem;color:var(--text2);letter-spacing:1px;margin-top:2px; }
+    .history-pts { font-family:'Orbitron',monospace;font-size:.9rem;font-weight:700; }
+    .history-pts.approach { color:var(--cyan); }
+    .history-pts.besos    { color:var(--kiss); }
+    .history-pts.insta    { color:#a78bfa; }
+    .history-pts.rank     { color:var(--warm1); }
+
+    /* ── FLOATING PTS ── */
+    .floating-pts { position:fixed;font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;pointer-events:none;z-index:1000;animation:float-up 1.2s ease-out forwards; }
+    @keyframes float-up { 0%{opacity:1;transform:translateY(0) scale(1)}50%{opacity:1;transform:translateY(-40px) scale(1.2)}100%{opacity:0;transform:translateY(-80px) scale(.8)} }
+
+    /* ── TOAST ── */
+    #toast { position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:1rem 1.5rem;font-size:.9rem;font-weight:600;z-index:999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:calc(100vw - 2rem); }
+    #toast.show { transform:translateX(-50%) translateY(0); }
+
+    /* ── RANK UP ── */
+    .rankup-overlay { position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s; }
+    .rankup-overlay.show { opacity:1;pointer-events:auto; }
+    .rankup-box { background:var(--card2);border:2px solid var(--warm1);border-radius:20px;padding:2.5rem;text-align:center;box-shadow:0 0 60px rgba(255,136,0,.3);animation:rankup-pop .5s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes rankup-pop { from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1} }
+    .rankup-emoji { font-size:3rem;margin-bottom:.5rem; }
+    .rankup-title { font-family:'Orbitron',monospace;font-size:.7rem;letter-spacing:4px;color:var(--text2);margin-bottom:.5rem; }
+    .rankup-name { font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;color:var(--warm1);text-shadow:0 0 20px rgba(255,136,0,.7);margin-bottom:.3rem; }
+    .rankup-new { font-size:1rem;color:var(--warm2);letter-spacing:2px; }
+    .rankup-sub { font-size:.8rem;color:var(--text2);margin-top:.3rem;font-style:italic; }
+
+    /* ── RESET ── */
+    .reset-zone { text-align:center;padding:3rem 1rem 5rem; }
+    .btn-reset { background:transparent;border:1px solid rgba(255,45,120,.3);border-radius:10px;color:rgba(255,45,120,.5);font-family:'Orbitron',monospace;font-size:.6rem;letter-spacing:3px;padding:.5rem 1.2rem;cursor:pointer;transition:all .2s; }
+    .btn-reset:hover { border-color:var(--pink);color:var(--pink);box-shadow:0 0 15px rgba(255,45,120,.25); }
+
+    .photo-input { display:none; }
+
+    @media(max-width:768px) {
+      .podium{gap:.5rem} .cards-grid{grid-template-columns:1fr} .friollin-stats{gap:1.2rem}
+      .card-stats{grid-template-columns:1fr 1fr;gap:.4rem}
+    }
+    @media(max-width:480px) { h1.title{font-size:2rem} .friollin-name{font-size:1.6rem} }
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="title-eyebrow">&#10022; TEMPORADA 1 &#10022;</div>
+    <h1 class="title">DUELO DE FRÍOS</h1>
+    <div class="subtitle">Solo los más fríos sobreviven</div>
+    <div class="live-badge"><div class="live-dot"></div>EN VIVO</div>
+    <div class="header-divider"></div>
+  </header>
+
+  <!-- FRIOLLIN -->
+  <div class="friollin-section">
+    <div class="friollin-card" id="friollin-card">
+      <span class="fc tl">&#10052;</span><span class="fc tr">&#10052;</span>
+      <span class="fc bl">&#10052;</span><span class="fc br">&#10052;</span>
+
+      <div class="friollin-label">&#11088; FIGURA LEGENDARIA — FUERA DE ESCALA &#11088;</div>
+
+      <div class="friollin-avatar-wrap">
+        <div class="friollin-avatar" id="friollin-avatar">
+          <span id="friollin-emoji" style="font-size:3.5rem;">&#129354;</span>
+          <img id="friollin-img" src="" alt="Guillo" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+        </div>
+        <div class="friollin-photo-overlay" onclick="triggerPhotoUpload('friollin')">&#128247; Cambiar</div>
+        <div class="friollin-crown">&#128081;</div>
+      </div>
+
+      <div class="friollin-name">GUILLO</div>
+      <div class="friollin-title-text">EL FRÍO SUPREMO</div>
+
+      <div class="friollin-temp">&#8722;273°C — CERO ABSOLUTO</div>
+
+      <div class="friollin-desc">
+        "Guillo no entra a un cuarto: baja la temperatura del lugar. Su sola presencia congela la conversación,
+        apaga el ambiente y convierte cualquier fiesta en sala de espera. Mientras los demás intentan ser fríos,
+        él ya nació en modo aire acondicionado industrial. No se acerca, no insiste, no arriesga.
+        Solo existe, mira de lejos y deja que el hielo haga el resto.
+        Es tan frío que cuando llega, hasta los demás fríos se ponen nerviosos."
+      </div>
+
+      <div class="friollin-stats">
+        <div>
+          <span class="friollin-stat-value">&#8722;&#8734;</span>
+          <div class="friollin-stat-label">Approaches</div>
+        </div>
+        <div>
+          <span class="friollin-stat-value">&#8722;&#8734;</span>
+          <div class="friollin-stat-label">Besos</div>
+        </div>
+        <div>
+          <span class="friollin-stat-value">&#8722;&#8734;</span>
+          <div class="friollin-stat-label">Instas</div>
+        </div>
+        <div>
+          <span class="friollin-stat-value">&#8722;&#8734;°C</span>
+          <div class="friollin-stat-label">Temperatura</div>
+        </div>
+      </div>
+
+      <div class="friollin-badges">
+        <div class="friollin-badge">FUERA DE COMPETENCIA</div>
+        <div class="friollin-badge b2">CERO ABSOLUTO &#10052;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PODIO -->
+  <div class="podium-section">
+    <div class="section-title">PODIO DE LOS FRÍOS</div>
+    <div style="text-align:center;font-size:.78rem;color:var(--text2);margin-bottom:1.2rem;letter-spacing:1px;">
+      Menos temperatura = más frío = mejor posición 🧊
+    </div>
+    <div class="podium" id="podium"></div>
+  </div>
+
+  <!-- JUGADORES -->
+  <div class="cards-section">
+    <div class="section-title">JUGADORES</div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="action-section">
+    <div class="section-title">REGISTRAR JUGADA</div>
+    <div class="action-grid">
+
+      <!-- APPROACH -->
+      <div class="action-panel">
+        <div class="panel-title cyan">&#10022; APPROACH +1°C</div>
+        <p class="panel-desc">El primer paso. Hablarle a alguien. Pierdes un grado de frialdad, pero es necesario para subir de nivel.</p>
+        <div class="form-group">
+          <label>Jugador</label>
+          <select id="approach-player">
+            <option value="">— Seleccionar —</option>
+            <option value="carlo">Carlo</option>
+            <option value="cris">Cris</option>
+            <option value="avila">Ávila</option>
+          </select>
+        </div>
+        <button class="btn btn-approach" onclick="handleApproach()">
+          +1°C &nbsp;&#10140; APPROACH
+        </button>
+      </div>
+
+      <!-- BESO -->
+      <div class="action-panel">
+        <div class="panel-title kiss">&#128139; BESO +3°C × guapura</div>
+        <p class="panel-desc">Ya no es approach. Ya no es solo hablar. Mucho más caliente. La guapura multiplica el calor.</p>
+        <div class="form-group">
+          <label>Jugador</label>
+          <select id="beso-player">
+            <option value="">— Seleccionar —</option>
+            <option value="carlo">Carlo</option>
+            <option value="cris">Cris</option>
+            <option value="avila">Ávila</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Guapura</label>
+          <div class="beauty-scale" id="beso-scale"></div>
+          <div class="beauty-preview" id="beso-preview">&nbsp;</div>
+        </div>
+        <div class="pts-preview" id="beso-pts-preview">&nbsp;</div>
+        <button class="btn btn-kiss" onclick="handleBeso()">&#128139; REGISTRAR BESO</button>
+      </div>
+
+      <!-- INSTA -->
+      <div class="action-panel">
+        <div class="panel-title insta">&#128247; INSTA +2°C</div>
+        <p class="panel-desc">Conseguiste el Instagram. Perdiste 2 grados de frialdad. Guillo nunca ha pedido uno en su vida.</p>
+        <div class="form-group">
+          <label>Jugador</label>
+          <select id="insta-player">
+            <option value="">— Seleccionar —</option>
+            <option value="carlo">Carlo</option>
+            <option value="cris">Cris</option>
+            <option value="avila">Ávila</option>
+          </select>
+        </div>
+        <div style="margin-top:auto;padding-top:1rem;">
+          <button class="btn btn-insta" onclick="handleInsta()">&#128247; REGISTRAR INSTA</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history-section" style="margin-top:3rem;">
+    <div class="section-title">ÚLTIMAS JUGADAS</div>
+    <div class="history-list" id="history-list">
+      <div class="history-empty">Aún no hay jugadas. Todos siguen congelados. &#10052;</div>
+    </div>
+  </div>
+
+  <!-- RESET -->
+  <div class="reset-zone">
+    <button class="btn-reset" onclick="confirmReset()">&#9888; REINICIAR TEMPORADA</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<div class="rankup-overlay" id="rankup-overlay" onclick="this.classList.remove('show')">
+  <div class="rankup-box">
+    <div class="rankup-emoji" id="rankup-emoji"></div>
+    <div class="rankup-title">CAMBIO DE TEMPERATURA</div>
+    <div class="rankup-name" id="rankup-player-name"></div>
+    <div class="rankup-new" id="rankup-new-rank"></div>
+    <div class="rankup-sub" id="rankup-sub"></div>
+  </div>
+</div>
+
+<input type="file" class="photo-input" id="photo-carlo"    accept="image/*" onchange="handlePhoto(event,'carlo')">
+<input type="file" class="photo-input" id="photo-cris"     accept="image/*" onchange="handlePhoto(event,'cris')">
+<input type="file" class="photo-input" id="photo-avila"    accept="image/*" onchange="handlePhoto(event,'avila')">
+<input type="file" class="photo-input" id="photo-friollin" accept="image/*" onchange="handlePhoto(event,'friollin')">
+
+<script>
+// ─────────────────────────────────────────────
+//  CONSTANTS
+// ─────────────────────────────────────────────
+const FRIOLLIN_MAX_TEMP = 100; // reference: at 100°C you're completely "burned out"
+
+// Tiers from coldest (0 pts) to warmest (high pts)
+const TIERS = [
+  { name:'Congelado',    emoji:'🧊', min:0,  cls:'tier-congelado',    warming:false },
+  { name:'Descongelando',emoji:'💧', min:4,  cls:'tier-descongelando',warming:false },
+  { name:'Tibio',        emoji:'🌡️', min:10, cls:'tier-tibio',        warming:true  },
+  { name:'Caliente',     emoji:'🔥', min:22, cls:'tier-caliente',     warming:true  },
+  { name:'En Llamas',    emoji:'🌋', min:40, cls:'tier-en-llamas',    warming:true  },
+  { name:'Termal',       emoji:'☀️', min:60, cls:'tier-termal',       warming:true  },
+];
+
+const PLAYER_COLORS = { carlo:'var(--cyan)', cris:'var(--purple)', avila:'var(--kiss)' };
+const PLAYER_INITIALS = { carlo:'CA', cris:'CR', avila:'ÁV' };
+
+const PLAYER_DESCS = {
+  carlo: '"Antes traía el Eye of the Tiger. Ahora trae el Eye Contact from Afar. Se le apagó la mirada de cazador y se le prendió el modo \'mejor mañana\'."',
+  cris:  '"Frío, sí. Pero no por misterioso: por quedarse tieso cuando toca hacer algo. Tiene más hielo en los nervios que en la actitud."',
+  avila: '"Tiene toda la teoría: oferta, demanda, mercado y timing. El problema es que cuando llega la oportunidad, no aplica el modelo."',
+};
+
+const DEFAULT_PHOTOS = { carlo:'carlo.jpg', cris:'cris.jpg', avila:'avila.jpg', friollin:'guillo.png' };
+const BEAUTY_LABELS = ['','😬 Uf...','😐 Pues...','🙂 Pasable','😊 Bien','😏 Nada mal','😍 Rica','🔥 Tremenda','💥 Fuego','🤩 Diosa','⭐ 10/10 Élite'];
+
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+const defaultState = () => ({
+  players: {
+    carlo: { name:'Carlo',  approaches:0, besosXP:0, instas:0 },
+    cris:  { name:'Cris',   approaches:0, besosXP:0, instas:0 },
+    avila: { name:'Ávila',  approaches:0, besosXP:0, instas:0 },
+  },
+  photos: { carlo:null, cris:null, avila:null, friollin:null },
+  history: [],
+});
+
+let state = loadState();
+let selectedBeautyBeso = 0;
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('duelo-frios-v4');
+    if (s) {
+      const p = JSON.parse(s);
+      Object.values(p.players).forEach(pl => { if(!pl.instas) pl.instas=0; });
+      return p;
+    }
+  } catch(e) {}
+  return defaultState();
+}
+
+function saveState() {
+  try { localStorage.setItem('duelo-frios-v4', JSON.stringify(state)); } catch(e) {}
+}
+
+// ─────────────────────────────────────────────
+//  SCORING
+// ─────────────────────────────────────────────
+function temperatura(p) { return p.approaches + p.besosXP + (p.instas * 2); }
+
+function getTier(pts) {
+  let tier = TIERS[0];
+  for (const t of TIERS) { if (pts >= t.min) tier = t; }
+  return tier;
+}
+
+// Sorted: lowest temperatura first = coldest = winning
+function sortedPlayers() {
+  return Object.entries(state.players)
+    .map(([id, p]) => ({ id, ...p, temp: temperatura(p) }))
+    .sort((a, b) => a.temp - b.temp);
+}
+
+function tempPct(pts) { return Math.min(100, Math.round((pts / FRIOLLIN_MAX_TEMP) * 100)); }
+
+// ─────────────────────────────────────────────
+//  RENDER
+// ─────────────────────────────────────────────
+function render() { renderPodium(); renderCards(); renderHistory(); renderPhotos(); saveState(); }
+
+function getPhotoSrc(id) { return state.photos[id] || DEFAULT_PHOTOS[id]; }
+
+function renderPhotos() {
+  const img   = document.getElementById('friollin-img');
+  const emoji = document.getElementById('friollin-emoji');
+  const src   = getPhotoSrc('friollin');
+  img.onerror = () => { img.style.display='none'; emoji.style.display=''; };
+  img.src = src; img.style.display='block'; emoji.style.display='none';
+}
+
+function avatarHTML(id, size=72) {
+  const src = getPhotoSrc(id);
+  const initials = PLAYER_INITIALS[id] || id[0].toUpperCase();
+  if (src) return `<img src="${src}" alt="${id}" onerror="this.style.display='none';this.nextElementSibling.style.display=''"><span style="display:none;color:${PLAYER_COLORS[id]};font-size:${size*.28}px;font-family:'Orbitron',monospace;font-weight:700">${initials}</span>`;
+  return `<span style="color:${PLAYER_COLORS[id]};font-size:${size*.28}px;font-family:'Orbitron',monospace;font-weight:700">${initials}</span>`;
+}
+
+function renderPodium() {
+  const players = sortedPlayers();
+  // Display order: 2nd coldest (left), 1st coldest (center, winner), 3rd coldest (right)
+  const displayOrder = [players[1]||null, players[0]||null, players[2]||null];
+  const classes  = ['second','first','third'];
+  const nums     = [2,1,3];
+  const medals   = ['🥈','🥇','🥉'];
+  const tempLabels = ['❄️❄️','❄️❄️❄️','❄️'];
+
+  document.getElementById('podium').innerHTML = displayOrder.map((p,i) => {
+    if (!p) return '';
+    const tier = getTier(p.temp);
+    const tempStr = p.temp === 0 ? '0°C ❄️' : `+${p.temp}°C`;
+    return `
+      <div class="podium-slot ${classes[i]}">
+        <div class="podium-avatar-wrap">
+          <div class="podium-avatar" style="background:var(--card2)">${avatarHTML(p.id,70)}<div class="podium-rank-badge">${nums[i]}</div></div>
+        </div>
+        <div class="podium-name">${p.name}</div>
+        <div class="podium-temp">${tempStr}</div>
+        <div class="podium-block">${medals[i]}</div>
+        <div class="podium-label">${tempLabels[i]} ${tier.name}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderCards() {
+  const players = sortedPlayers();
+  document.getElementById('cards-grid').innerHTML = players.map((p,i) => {
+    const tier = getTier(p.temp);
+    const pct  = tempPct(p.temp);
+    const rankLabel = i===0 ? '❄️ MÁS FRÍO' : i===1 ? '💧 2° LUGAR' : '🌡️ 3° LUGAR';
+    return `
+      <div class="player-card rank-${i+1}">
+        <div class="card-rank-badge">${rankLabel}</div>
+        <div class="card-header">
+          <div class="card-avatar" onclick="triggerPhotoUpload('${p.id}')" title="Cambiar foto">
+            ${avatarHTML(p.id,72)}
+            <div class="card-photo-overlay">📷 Foto</div>
+          </div>
+          <div class="card-info">
+            <div class="card-name">${p.name}</div>
+            <div class="card-tier ${tier.cls}">${tier.emoji} ${tier.name}</div>
+            <div class="card-desc">${PLAYER_DESCS[p.id]}</div>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-box">
+            <div class="stat-value">${p.approaches}</div>
+            <div class="stat-label">Approaches</div>
+          </div>
+          <div class="stat-box besos">
+            <div class="stat-value">${p.besosXP}</div>
+            <div class="stat-label">Besos XP</div>
+          </div>
+          <div class="stat-box insta">
+            <div class="stat-value">${p.instas}</div>
+            <div class="stat-label">Instas</div>
+          </div>
+          <div class="stat-box total">
+            <div class="stat-value">+${p.temp}°C</div>
+            <div class="stat-label">Temperatura</div>
+          </div>
+        </div>
+        <div class="temp-label">
+          <span>🌡️ CALENTÓMETRO</span>
+          <span>${pct}% de Termal</span>
+        </div>
+        <div class="temp-track">
+          <div class="temp-fill" style="width:${pct}%"></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  if (!state.history.length) {
+    list.innerHTML = '<div class="history-empty">Aún no hay jugadas. Todos siguen congelados. ❄️</div>';
+    return;
+  }
+  list.innerHTML = [...state.history].reverse().slice(0,40).map(h => {
+    let icon, iconCls, ptsCls, ptsText;
+    if (h.type==='approach') { icon='🎯';iconCls='approach';ptsCls='approach';ptsText='+1°C'; }
+    else if (h.type==='beso')  { icon='💋';iconCls='besos';ptsCls='besos';ptsText=`+${h.pts}°C`; }
+    else if (h.type==='insta') { icon='📱';iconCls='insta';ptsCls='insta';ptsText='+2°C'; }
+    else if (h.type==='tier')  { icon='🌡️';iconCls='rank';ptsCls='rank';ptsText='↑'; }
+    else { icon='•';iconCls='approach';ptsCls='approach';ptsText=''; }
+    return `
+      <div class="history-item">
+        <div class="history-icon ${iconCls}">${icon}</div>
+        <div class="history-text">
+          <div class="history-main">${historyText(h)}</div>
+          <div class="history-time">${fmtTime(h.ts)}</div>
+        </div>
+        <div class="history-pts ${ptsCls}">${ptsText}</div>
+      </div>`;
+  }).join('');
+}
+
+function historyText(h) {
+  const n = `<span class="player-name">${h.playerName}</span>`;
+  if (h.type==='approach') return `${n} hizo un approach — perdió un grado de frialdad`;
+  if (h.type==='beso')     return `${n} se dio un beso — guapura <strong>${h.guapura}/10</strong>`;
+  if (h.type==='insta')    return `${n} consiguió un Instagram`;
+  if (h.type==='tier')     return `${n} subió a <strong>${h.newTier}</strong> ${h.tierEmoji}`;
+  return '';
+}
+
+function fmtTime(ts) { return new Date(ts).toLocaleString('es-CO',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'}); }
+
+// ─────────────────────────────────────────────
+//  ACTIONS
+// ─────────────────────────────────────────────
+function handleApproach() {
+  const id = document.getElementById('approach-player').value;
+  if (!id) { showToast('⚠️ Selecciona un jugador','error'); return; }
+  const prev = getTier(temperatura(state.players[id]));
+  state.players[id].approaches += 1;
+  const next = getTier(temperatura(state.players[id]));
+  state.history.push({ type:'approach', playerId:id, playerName:state.players[id].name, ts:Date.now() });
+  checkTier(id, prev, next);
+  showToast(`🎯 ${state.players[id].name} hizo un approach! +1°C`);
+  showFloat('+1°C','var(--cyan)');
+  render();
+}
+
+function handleBeso() {
+  const id = document.getElementById('beso-player').value;
+  if (!id) { showToast('⚠️ Selecciona un jugador','error'); return; }
+  if (!selectedBeautyBeso) { showToast('⚠️ Selecciona la guapura','error'); return; }
+  const pts = 3 * selectedBeautyBeso;
+  const prev = getTier(temperatura(state.players[id]));
+  state.players[id].besosXP += pts;
+  const next = getTier(temperatura(state.players[id]));
+  state.history.push({ type:'beso', playerId:id, playerName:state.players[id].name, guapura:selectedBeautyBeso, pts, ts:Date.now() });
+  checkTier(id, prev, next);
+  showToast(`💋 ${state.players[id].name} se dio un beso! +${pts}°C (guapura ${selectedBeautyBeso}/10)`);
+  showFloat(`+${pts}°C`,'var(--kiss)');
+  selectedBeautyBeso = 0;
+  document.querySelectorAll('#beso-scale .beauty-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('beso-preview').innerHTML = '&nbsp;';
+  document.getElementById('beso-pts-preview').innerHTML = '&nbsp;';
+  render();
+}
+
+function handleInsta() {
+  const id = document.getElementById('insta-player').value;
+  if (!id) { showToast('⚠️ Selecciona un jugador','error'); return; }
+  const prev = getTier(temperatura(state.players[id]));
+  state.players[id].instas += 1;
+  const next = getTier(temperatura(state.players[id]));
+  state.history.push({ type:'insta', playerId:id, playerName:state.players[id].name, ts:Date.now() });
+  checkTier(id, prev, next);
+  showToast(`📱 ${state.players[id].name} consiguió un Instagram! +2°C`);
+  showFloat('+2°C','#a78bfa');
+  render();
+}
+
+function checkTier(id, prev, next) {
+  if (prev.name !== next.name) {
+    state.history.push({ type:'tier', playerId:id, playerName:state.players[id].name, newTier:next.name, tierEmoji:next.emoji, ts:Date.now() });
+    showTierChange(state.players[id].name, next, next.warming);
+  }
+}
+
+// ─────────────────────────────────────────────
+//  BEAUTY SCALE
+// ─────────────────────────────────────────────
+function initScales() {
+  document.getElementById('beso-scale').innerHTML =
+    Array.from({length:10},(_,i)=>i+1)
+      .map(n=>`<button class="beauty-btn kiss-mode" data-val="${n}" onclick="selectBeso(${n})">${n}</button>`)
+      .join('');
+}
+
+function selectBeso(val) {
+  selectedBeautyBeso = val;
+  document.querySelectorAll('#beso-scale .beauty-btn').forEach(b=>b.classList.toggle('selected',+b.dataset.val===val));
+  document.getElementById('beso-preview').textContent = BEAUTY_LABELS[val];
+  document.getElementById('beso-pts-preview').textContent = `3 × ${val} = +${3*val}°C`;
+}
+
+// ─────────────────────────────────────────────
+//  PHOTO
+// ─────────────────────────────────────────────
+function triggerPhotoUpload(id) { document.getElementById('photo-'+id).click(); }
+function handlePhoto(event, id) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { state.photos[id] = e.target.result; render(); showToast('📷 Foto actualizada'); };
+  reader.readAsDataURL(file);
+}
+
+// ─────────────────────────────────────────────
+//  ANIMATIONS
+// ─────────────────────────────────────────────
+function showFloat(text, color) {
+  const el = document.createElement('div');
+  el.className = 'floating-pts'; el.textContent = text; el.style.color = color;
+  el.style.textShadow = `0 0 15px ${color}`;
+  el.style.left = (window.innerWidth/2 - 20 + (Math.random()-.5)*80) + 'px';
+  el.style.top  = (window.innerHeight/2) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+}
+
+let toastTimer;
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = type==='error' ? 'rgba(255,45,120,.5)' : 'rgba(0,212,255,.3)';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function showTierChange(name, tier, isWarming) {
+  document.getElementById('rankup-emoji').textContent = tier.emoji;
+  document.getElementById('rankup-player-name').textContent = name;
+  document.getElementById('rankup-new-rank').textContent = tier.name;
+  document.getElementById('rankup-sub').textContent = isWarming
+    ? '¡Se está poniendo demasiado caliente! 🔥'
+    : '¡Sigue frío! Buen trabajo. ❄️';
+  const overlay = document.getElementById('rankup-overlay');
+  overlay.classList.add('show');
+  setTimeout(()=>overlay.classList.remove('show'), 3500);
+}
+
+// ─────────────────────────────────────────────
+//  RESET
+// ─────────────────────────────────────────────
+function confirmReset() {
+  if (confirm('⚠️ ¿Reiniciar la temporada?\n\nTodos vuelven a estar congelados. Las fotos se conservan.')) {
+    const photos = {...state.photos};
+    state = defaultState();
+    state.photos = photos;
+    saveState(); render();
+    showToast('❄️ Temporada reiniciada. Todos congelados de nuevo.');
+  }
+}
+
+// ─────────────────────────────────────────────
+//  FRIOLLIN EASTER EGG
+// ─────────────────────────────────────────────
+const friollinLines = [
+  '❄️ "Mis stats son negativos porque rechazo approaches, no los hago."',
+  '🧊 "A mí no me piden el insta. Me lo ofrecen y yo lo ignoro."',
+  '💀 "Temperatura: −273°C. No se puede estar más frío."',
+  '👑 "Cada vez que ustedes hacen un approach, yo me congelo un poco más."',
+  '🌨️ "Un beso les sube 30°C. A mí me bajan 30."',
+  '⭐ "Sus stats son positivos. Los míos son negativos. Eso lo dice todo."',
+  '❄️ "La frialdad suprema no se entrena. Se nace o no se nace."',
+  '🏆 "Sigo siendo el único en el cero absoluto."',
+  '💋 "Ellas se me acercan. Yo me congelo más."',
+  '🌡️ "Su calentómetro sube. El mío está bajo cero. Siempre."',
+];
+let friollinClicks = 0;
+document.getElementById('friollin-card').addEventListener('click', e => {
+  if (e.target.classList.contains('friollin-photo-overlay')) return;
+  showToast(friollinLines[friollinClicks % friollinLines.length]);
+  friollinClicks++;
+});
+
+// ─────────────────────────────────────────────
+//  PARTICLE BG
+// ─────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W; this.y = Math.random() * H;
+      this.r = Math.random() * 1.6 + .3; this.speed = Math.random() * .4 + .1;
+      this.angle = Math.random() * Math.PI * 2; this.alpha = Math.random() * .5 + .1;
+      this.color = ['0,212,255','139,92,246','168,216,255'][Math.floor(Math.random()*3)];
+    }
+  }
+
+  function init() { particles = []; const n = Math.min(90, Math.floor(W*H/10000)); for(let i=0;i<n;i++) particles.push(new Particle()); }
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    for (const p of particles) {
+      p.x += Math.cos(p.angle)*p.speed; p.y += Math.sin(p.angle)*p.speed - .2;
+      if (p.y < -10) { p.reset(); p.y = H+5; }
+      if (p.x < -10 || p.x > W+10) p.reset();
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${p.color},${p.alpha})`; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize(); init(); draw();
+  window.addEventListener('resize', ()=>{ resize(); init(); });
+})();
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+initScales();
+render();
+</script>
+</body>
+</html>

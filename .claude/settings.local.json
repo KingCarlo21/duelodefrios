@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(sort -t/ -k1)",
+      "Bash(cp \"/Users/carlopinillacorrea/Downloads/ChatGPT Image May 30, 2026, 09_54_35 AM.png\" /Users/carlopinillacorrea/duelodefrios/guillo.png && echo \"OK\")",
+      "Bash(base64 -i /Users/carlopinillacorrea/duelodefrios/guillo.png -o /Users/carlopinillacorrea/duelodefrios/guillo.b64)",
+      "Bash(md5 '/Users/carlopinillacorrea/duelodefrios/WhatsApp Image 2026-05-30 at 09.46.22.jpeg' '/Users/carlopinillacorrea/Downloads/WhatsApp Image 2026-05-30 at 09.46.22 \\(1\\).jpeg')",
+      "Bash(xargs ls -lt)",
+      "Bash(sips -r 90 /Users/carlopinillacorrea/duelodefrios/avila.jpg)"
+    ]
+  }
+}
